@@ -113,5 +113,6 @@ The main limitation of FLINNG is that it works best on high-dimensional search t
 
  
 # Sample of Performance
+Please refer to the experiments section (Section 7) in the paper [Practical Near Neighbor Search via Group Testing](https://arxiv.org/pdf/2106.11565.pdf) for a summary of the datasets used and the evaluation metrics (indexing time, query time, and search accuracy) when compared to other similar libraries. 
 
 
