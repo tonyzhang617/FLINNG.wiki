@@ -80,26 +80,26 @@ With high probability, each candidate set contains the true neighbors, but it ma
 
 # Library API
 
-1) `**add(float *X, uint64_t num)**`
+1) **`add(float *X, uint64_t num)`**
 adds an array of vectors X (d dimensions each) to the index. The total number (num) of items are added. (i.e. total size of X=d*num)
 
-2) `**add_and_store(float *X, uint64_t num)**`
+2) **`add_and_store(float *X, uint64_t num)`**
 adds an array of vectors X (d dimensions each) to the index. The total number (num) of items are added. (i.e. total size of X=d*num). The original dataset is stored in parallel in a data_structure (for subsequent retrieval of original data if needed) 
 
 
-3) `**search(float *Q, unsigned n, unsigned K, long *ids)**`
+3) **`search(float *Q, unsigned n, unsigned K, long *ids)`**
 searches the index using an array of vectors Q (d dimensions each). The total number of queries (n). (i.e. total size of Q=d*n); Nearest K neighbors will be returned in the array of vectors ids.
 
-4) `**search_with_distance(float *Q, unsigned n, unsigned K, long *ids, float *distances)**`
+4) **`search_with_distance(float *Q, unsigned n, unsigned K, long *ids, float *distances)`**
 similar to the search api, but will also return the distance (inner product I.P. or L2; based on the metric defined when the index is created) of each of the nearest K neighbors in the array distances. 
 
-5) `**write_index(const char *fname)**`
+5) **`write_index(const char *fname)`**
 stores the index to a file.
 
-6) `**read_index(const char *fname)**`
+6) **`read_index(const char *fname)`**
 reads an index from a file.
 
-7) `**finalize_construction()**`
+7) **`finalize_construction()`**
 This function **must** be called after finishing the insertion of items in an index (i.e., after using _add()_ or add_and_store()) to prepare the index for query (i.e. search() or search_with_diance()). Data items can be inserted incrementally using as many invocations of add() (or add_and_store()) as needed, but fot the query results to be correct the function finalize_construction() has to be called first, otherwise query results will not be correct.   
 
 # Library Parameters
