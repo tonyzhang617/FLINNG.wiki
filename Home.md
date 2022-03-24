@@ -80,6 +80,20 @@ With high probability, each candidate set contains the true neighbors, but it ma
 
 # Library API
 
+    ### void add(float *x, uint64_t num);
+
+    void add_and_store(float *input, uint64_t num_items);
+
+    void search(float *queries, unsigned n, unsigned k, long *ids);
+
+    void search_with_distance(float *queries, unsigned n, unsigned k, long *ids, float *distances);
+
+    void write_index(const char *fname);
+
+    void read_index(const char *fname);
+
+    void fetch_descriptors(long id, float *desc);
+
 # Library Parameters
 
 # Library Use Cases and Limitations
