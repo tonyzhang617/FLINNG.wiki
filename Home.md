@@ -36,37 +36,37 @@ The idea of Group Testing (GT) is to identify the set of defective items in a se
 
 FLINNG combined the ideas of distance-sensitive bloom filter with group testing to answer the  KNN problem. It uses a distance-sensitive bloom filter to identify a set of M neighbors and then use group testing to shrink the M down to K. To explain the high-level idea of the FLINNG algorithm, we can use a toy example for a KNN query on a very small dataset.
 
-1) Problem Statement:
+**1) Problem Statement:**
 
 [[problemstatement.png|Problem Statement]]
 
 As shown in the figure, if we assume that the original dataset has got 6 items, then given a query X we want to return the closest (k=1) item to it in the dataset (blue dot shown in the figure).
 
-2) Indexing in a distance-sensitive Bloom filter:
+**2) Indexing in a distance-sensitive Bloom filter:**
 
 [[indexing.png|Indexing]]
 
 FLINNG creates random pools of the data items and indexes them in an array of distance-sensitive bloom filters using LSH hash functions. As shown in the figure in the toy example, a random 3 pools (2 items each) are created, then each pool (red, green, and blue) of items is inserted in its distinct distance-sensitive bloom filter.
 
-3) Query with X, which Pools are suspected to have close neighbors to X:
+**3) Query with X, which Pools are suspected to have close neighbors to X:**
 
 [[query.png|Query]]
 
 Given a query X, and using the same LSH hashing functions, X is checked across each distance-sensitive bloom filter and the pool of items that returns positive will contain a neighbor (similar enough) item to X. As shown in the figure, in the toy example, when the green pool returns as positive the two items who are members in the green pool are suspected to be close neighbors to X.
 
-4) Repeating with a new set of random pools
+**4) Repeating with a new set of random pools**
 
 [[repeat.png|Repeating Query]]
 
 Repeating steps 1-3 across a new set of random pooling of items, to create sets of "suspected" close neighbors. For example in the figure, with a new different random pooling of items a new set of suspects (red pool in the figure) are identified as possible neighbors of X.
 
-5) Group Testing to find the set of K nearest neighbors: (I.e. frequency counting)
+**5) Group Testing to find the set of K nearest neighbors: (I.e. frequency counting)**
 
 [[intersection.png|Frequency Counting]]
  
 As previously discussed, using the concept of group testing the pools of suspected neighbors are intersected together until K neighbors are identified. As shown in the figure, in the toy example, intersecting the two suspected pools out of the two iterations of random pooling, the nearest neighbor is the common item that is repeated across the two pools (blue dot).
 
-6) Putting everything Together
+**6) Putting everything Together**
 
 [[all.png|Everything Together]]
 
