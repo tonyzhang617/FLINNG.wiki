@@ -37,31 +37,37 @@ The idea of Group Testing (GT) is to identify the set of defective items in a se
 FLINNG combined the ideas of distance-sensitive bloom filter with group testing to answer the  KNN problem. It uses a distance-sensitive bloom filter to identify a set of M neighbors and then use group testing to shrink the M down to K. To explain the high-level idea of the FLINNG algorithm, we can use a toy example for a KNN query on a very small dataset.
 
 1) Problem Statement:
+
 [[problemstatement.png|Problem Statement]]
 
 As shown in the figure, if we assume that the original dataset has got 6 items, then given a query X we want to return the closest (k=1) item to it in the dataset (blue dot shown in the figure).
 
 2) Indexing in a distance-sensitive Bloom filter:
+
 [[indexing.png|Indexing]]
 
 FLINNG creates random pools of the data items and indexes them in an array of distance-sensitive bloom filters using LSH hash functions. As shown in the figure in the toy example, a random 3 pools (2 items each) are created, then each pool (red, green, and blue) of items is inserted in its distinct distance-sensitive bloom filter.
 
 3) Query with X, which Pools are suspected to have close neighbors to X:
+
 [[query.png|Query]]
 
 Given a query X, and using the same LSH hashing functions, X is checked across each distance-sensitive bloom filter and the pool of items that returns positive will contain a neighbor (similar enough) item to X. As shown in the figure, in the toy example, when the green pool returns as positive the two items who are members in the green pool are suspected to be close neighbors to X.
 
 4) Repeating with a new set of random pools
+
 [[repeat.png|Repeating Query]]
 
 Repeating steps 1-3 across a new set of random pooling of items, to create sets of "suspected" close neighbors. For example in the figure, with a new different random pooling of items a new set of suspects (red pool in the figure) are identified as possible neighbors of X.
 
 5) Group Testing to find the set of K nearest neighbors: (I.e. frequency counting)
+
 [[intersection.png|Frequency Counting]]
  
 As previously discussed, using the concept of group testing the pools of suspected neighbors are intersected together until K neighbors are identified. As shown in the figure, in the toy example, intersecting the two suspected pools out of the two iterations of random pooling, the nearest neighbor is the common item that is repeated across the two pools (blue dot).
 
 6) Putting everything Together
+
 [[all.png|Everything Together]]
 
 Although for the toy example we described FLINNG using a sequential set of rounds of tests, random pooling and test for neighbors can be performed in parallel. In general, FLINNG split a given dataset D into a set of groups, which we visualize as a B × R grid of cells. FLINNG randomly distributes the item in D across the B cells (pools) in each row, so that each cell has the same number of points. This can be done by randomly permuting the elements of D and assigning blocks of N_b elements to each cell using modulo hashing. 
@@ -77,7 +83,13 @@ With high probability, each candidate set contains the true neighbors, but it ma
 # Library Parameters
 
 # Library Use Cases and Limitations
+FLINNG could be particularly effective for situations where it is hard to reduce the high-dimensional similarity search to a medium-dimensional problem. For example when the dataset contains a huge number (e.g. billions) of items, especially if the dataset distribution is heavy-tailed. Also when the number of dimensions in the dataset is huge (curse of dimensionality) and dimension-reduction can hurt the accuracy of the returned result for near-neighbor search performance. In these scenarios, where we prefer an approximate solution to search over the original metric space, FLINNG provides a fast and scalable solution 
 
+The main limitation of FLINNG is that it works best on high-dimensional search tasks where the neighbors are all above a (relatively high) similarity threshold. For this reason, FLINNG is likely not the best choice for problems such as k-NN classification, where low-similarity results may be important.
+
+**Current implementation of the library expects the dataset to be normalized (i.e. dataset ranges between 0..1)**, and works with Inner Product (cosine similarity) and L2 distance metric. 
+
+ 
 # Sample of Performance
 
 
