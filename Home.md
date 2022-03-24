@@ -10,9 +10,9 @@ FLINNG combines two ideas (1) group testing with (2) locality-sensitive hashing 
 
 ### Locality-Sensitive Hashing (LSH): 
 
-A hash function h(x) X → {1, ..., R} is a function that maps an input x to an integer in a given range. Traditional hash functions (e.g. CRC, murmur hash, etc.) output will be completely uniform to minimize collisions (two inputs having the same hash) across inputs.
+A hash function h(x) X -> {1, ..., R} is a function that maps an input x to an integer in a given range. Traditional hash functions (e.g. CRC, murmur hash, etc.) output will be completely uniform to minimize collisions (two inputs having the same hash) across inputs.
 
-<img width="562" alt="lsh" src="https://user-images.githubusercontent.com/75963591/159957180-58a29992-38ab-47cf-bc92-b6c4dbbd8515.png">
+[[lsh.png|Locality Sensitive Hashing]]
 
 Locality sensitive hash (LSH) similarly uses a hash to map inputs to an integer (or a bucket index), however, LSH hash functions are specifically designed so that hash value collisions are more likely for two input values that are similar or close together (within a certain distance, e.g. cosine, hamming, Euclidean, etc.). The best hashing function to be used is domain-specific and depends on the distance metric and the nature of the dataset (dimension size, dense, sparse, etc.) 
   
