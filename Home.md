@@ -1,9 +1,7 @@
 Filters to Identify Near-Neighbor Groups (FLINNG) is a near neighbor search algorithm, for more detailed description and results please refer to the paper [Practical Near Neighbor Search via Group Testing](https://arxiv.org/pdf/2106.11565.pdf).
 
 # FLINNG Overview
-Since our goal is to perform an approximate search, dimensionality reduction is a reasonable strategy. However, dimensionality reduction is costly for ultra-high dimensional data. 
-
-Dimensionality reduction can incur a performance penalty, so we may wish to perform the near neighbor search over the original metric space. 
+Since our goal is to perform an approximate search, dimensionality reduction is a reasonable strategy. However, dimensionality reduction is costly for ultra-high dimensional data. Dimensionality reduction can incur a performance penalty, so we may wish to perform the near neighbor search over the original metric space. 
 
 FLINNG addresses the computational challenges of high-dimensional similarity search by presenting an index with fast construction time, low memory requirement, and zero query-time distance computations. The approach is to transform a near neighbor search problem into a group testing problem by designing a test that outputs “positive” when a group of points contains a near neighbor to a query. That is, each test answers an approximate membership query over its group. 
 
